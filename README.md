@@ -1,18 +1,19 @@
-# Stillpost for Linux (Iced)
+# Stillpost for Windows
 
-Rust (Iced) client for Stillpost — like client-linux-gtk4, it links the
-protocol core directly as a native crate: no FFI boundary, one language
-from the keys to the pixels. Clean-room against the specification and its
-conformance vectors; `stillpost/client-web` remains the reference
-implementation until this client reaches parity.
+Native Windows client for Stillpost — C#/.NET 8 (WinUI 3), speaking SPT/1
+through the Rust protocol core (`stillpost/protocol`) over its versioned
+C ABI via P/Invoke. Clean-room against the specification and conformance
+vectors; `stillpost/client-web` remains the reference implementation until
+this client reaches parity.
 
 **Status: scaffold.** Implementation begins with the public client move
-(roadmap: after Tier 4). Iced's retained model and pure-Rust stack make
-this the most portable of the Linux clients (X11, Wayland, and macOS
-builds from the same code, if ever wanted).
+(roadmap: after Tier 4). The FFI contract is documented once, in the
+hardened client's `docs/FFI.md`, and shared by every native client.
 
-Platform commitments: keys via the freedesktop Secret Service (libsecret
-through the `secret-service` crates), native portal integration for
-screenshots and notifications. No third-party network calls.
+Platform commitments: keys in the Windows Certificate/Key store backed by
+TPM via CNG (DPAPI only for the wrapping layer, never for key material),
+native toast notifications, screen-capture policy where Windows permits,
+certificate pinning from the first build. No webview, no third-party
+network calls.
 
 Apache-2.0, like the protocol and the web client.
